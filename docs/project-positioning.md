@@ -1,131 +1,121 @@
-# Project Positioning and Repository Metadata
+# VideoLearningCompanionMesh — Project Positioning and Repository Metadata
 
-This document records the evidence-based product description and public discovery metadata for GitHub Repository Bootstrap. It is intended to keep the README, GitHub repository About section, talks, and release descriptions consistent.
+This document records the proposed product position and public discovery metadata for VideoLearningCompanionMesh. Keep it aligned with the [README](../README.md) and [product-readiness decision](PRODUCT-READINESS.md).
 
 ## One-sentence description
 
-GitHub Repository Bootstrap is a GitHub-native foundation for creating and adopting repositories, safely evolving shared engineering standards, and coordinating recoverable agent work through repository-owned state and a single canonical workflow writer.
+VideoLearningCompanionMesh is a proposed video-based learning companion helping learners understand instructional content through contextual questions, explanations, annotations, progress tracking, and adaptive study prompts.
 
-## The problem
+**Maturity:** candidate concept; product implementation and release are deferred. The repository is an engineering foundation, not a functioning video-learning or assessment service.
 
-A repository template is effective at project creation, but it does not by itself solve the ongoing maintenance of shared engineering practices.
+**Naming status:** VideoLearningCompanionMesh is provisional and not legally or commercially cleared. Naming clearance is a readiness gate.
 
-Teams and individual maintainers commonly face three related problems:
+## The problem space
 
-1. Repeating the same baseline setup across repositories creates maintenance drift.
-2. Blindly synchronizing template files can overwrite destination-specific work or governance.
-3. Moving all lifecycle decisions into a central service can create operational coupling and a new control-plane dependency.
-4. Agent work is fragile across crashes, lost context, and concurrent runs; external managers and state stores solve this by taking repository ownership away from the destination.
+Learners may need help connecting instructional video content to questions, explanations, annotations, and follow-up study. Educators may need visibility into learner questions and progress while preserving pedagogical control and assessment validity.
 
-Bootstrap addresses shared-baseline maintenance and agent-work recovery while preserving destination ownership and autonomy.
+A useful companion must ground explanations in authorized source content and make references to video timestamps inspectable. It must not infer mastery from viewing activity or present generated explanations as validated learning outcomes.
 
-## What the project provides
+The first age group, content categories, buyer, and validated learning workflow remain undecided.
 
-### Initialize new repositories
+## Proposed capability
 
-A new repository can be created from the GitHub template and then initialized through a destination-owned workflow. Initialization is proposed as a pull request and requires destination-side review. GitHub template creation does not copy repository settings, secrets, permissions, or Actions configuration; those remain explicit destination setup and verification tasks.
+Subject to learner, educator, and content-owner evidence, the concept may support:
+- Contextual questions and explanations grounded in specific video segments.
+- Annotations and timestamp-linked references to source material.
+- Progress tracking and adaptive study prompts.
+- Learner review and educator-controlled learning activities.
+- Feedback and learning-gap reflection based on validated evidence.
 
-### Adopt existing repositories
+These are proposed workflow areas, not shipped capabilities. The pedagogical model and first measurable learning outcome must be validated rather than inferred.
 
-An existing project does not need to be recreated. Adoption observes a bounded set of relevant paths at an exact destination commit, produces a read-only plan, classifies ownership, and proposes compatible Bootstrap capabilities and a destination manifest through a reviewable pull request. Project-specific files are preserved; ambiguous collisions fail closed.
+## Content rights and media-processing boundaries
 
-### Update shared capabilities
+Each video and associated transcript/metadata requires verified rights to ingest, process, transcribe, summarize, quote, annotate, and retain. Source attribution and timestamp provenance must be preserved.
 
-Adopters can select an immutable Bootstrap source commit. The updater compares only explicitly `bootstrap-managed` paths, uses recorded content digests to detect local drift, and creates a destination pull request for eligible changes. It does not silently synchronize every repository, delete removed files, overwrite local edits, write directly to the default branch, or merge/enable Auto-merge as part of Apply. After exact PR read-back, the invoking agent may enable Auto-merge separately when all destination-required gates remain enforced.
+Media ingest, transcoding, and clip extraction remain within the Video-Service boundary. Any integration requires versioned contracts and explicit ownership; do not duplicate that pipeline.
 
-## Core engineering ideas
+## Learner privacy, accessibility, and academic integrity
 
-- **Ownership-aware updates:** `bootstrap-managed`, `repository-owned`, `owner-managed`, and `externally-managed` paths have distinct authority boundaries.
-- **Immutable provenance:** source revisions and destination base commits are pinned so a plan has a reproducible input state.
-- **Digest-based drift detection:** existing content is compared with recorded and expected digests; unexpected local changes become conflicts.
-- **Preview/apply separation:** planning is read-only; apply is bound to the exact destination base, plan digest, and idempotency key.
-- **Concurrency and retry safety:** stale destination state is rejected; retries reuse only matching work rather than overwriting divergent branches.
-- **Pull-request governance:** destination CI and maintainers retain final acceptance and merge authority.
-- **Read-back verification:** the resulting PR head, changed paths, file modes, and content digests are checked before completion is claimed.
-- **Decoupled components:** Bootstrap owns its public baseline and update contract; Gateway can provide authorized orchestration; the destination owns its application, settings, credentials, and final decisions.
-- **Repository-native recovery:** one dedicated open Issue stores the compact Pending Work index; one destination-owned event workflow is its canonical writer; agents read and resume rather than publish state.
-- **Serialized writer and atomic claims:** GitHub Actions concurrency control serializes snapshot publication; deterministic Issue refs use GitHub's atomic create-ref operation to converge concurrent claims.
-- **Rebuild, do not replay:** each refresh reconstructs the snapshot from current GitHub Issues, PRs, and branches. Partial coverage is explicit and never interpreted as proof of absence.
-- **Fail-closed relationships:** ambiguous or unknown links between Issues, branches, and PRs require inspection; stale/orphaned work is not automatically deleted or overwritten.
+Learner accounts, viewing history, questions, transcripts, voice, and assessment data require privacy/security controls, consent, tenant isolation, retention/deletion, and access governance. Define the age group and safeguards appropriate to minors if they are in scope.
+
+Accessibility requirements include captions, transcripts, keyboard navigation, and support for diverse learning needs. Educators retain authority over learning activities and consequential assessment decisions.
 
 ## Intended audience
 
-- Senior and Staff engineers maintaining multiple repositories.
-- Tech leads responsible for consistent engineering practices across projects.
-- Platform and developer-experience engineers building lightweight, GitHub-native paved roads.
-- Teams introducing repository-aware AI coding agents and reusable Agent Skills under explicit governance.
+Candidate users may include learners, instructors, teaching teams, and educational-content providers. These are exploratory audiences, not confirmed customers or validated buyers.
 
-The project is especially relevant when maintainers want reusable standards but cannot accept destructive template synchronization or mandatory centralized runtime infrastructure.
+The target age group, institution type, content rights model, language coverage, and first learning workflow require direct validation.
 
-## Relationship to current engineering trends
+## What VideoLearningCompanionMesh is not
 
-Bootstrap has meaningful overlap with several established areas, but should not be described as a complete product in each category:
+- Not a currently operating video-learning service.
+- Not a rights-clearance service for video or transcript content.
+- Not a replacement for Video-Service media processing.
+- Not a validated mastery or high-stakes assessment system.
+- Not proof of learning gains from viewing activity.
+- Not a substitute for educator judgment or accessibility accommodations.
+- Not a finalized or cleared product brand.
 
-| Area | Relationship | Accurate claim |
-|---|---|---|
-| Platform Engineering | Provides reusable repository capabilities and a lightweight paved-road foundation. | A GitHub-native building block for platform engineering, not a complete Internal Developer Platform. |
-| Golden Paths | Packages repeatable repository conventions, workflows, and engineering guidance. | Supports reusable, adaptable engineering paths without forcing every repository to be identical. |
-| Developer Experience | Reduces repeated setup and makes shared practices discoverable and maintainable. | Improves repository onboarding and baseline maintenance. |
-| GitOps / change governance | Uses versioned inputs, declarative ownership metadata, reviewable pull requests, and verification. | Applies Git-based change-control ideas to shared repository files; it is not a general infrastructure reconciler. |
-| Agentic / AI-assisted engineering | Publishes discoverable Agent Skills and repository guidance with explicit triggers and authority boundaries, plus a repository-local recovery index for in-progress work. | Makes repository workflows more agent-operable and recoverable; it is not an autonomous agent runtime or general-purpose multi-agent scheduler. |
+## Readiness gates
 
-Use these connections to explain the engineering context, not as unsupported claims of category leadership or market adoption.
+Implementation remains **DEFER** until:
+1. Named accountable owner and validated learner/instructor/buyer workflows.
+2. Defined age group and appropriate safeguards for minors if in scope.
+3. Rights for ingest, processing, transcription, summarization, quoting, annotation, and retention of video/transcript/metadata.
+4. Versioned Video-Service contracts and clear separation from media ingest/transcoding/clip extraction.
+5. Pedagogical model, learning outcomes, annotation/question workflow, and educator controls.
+6. Privacy/security for accounts, viewing history, questions, transcripts, voice, and assessment data; consent, tenant isolation, retention/deletion.
+7. Accessibility: captions, transcripts, keyboard navigation, and diverse learning needs.
+8. Content-grounded explanation/question evaluation with timestamp citations, hallucination/error handling, and human review.
+9. Reproducible learning-outcome evaluation, non-overlap analysis, approved distribution/support model, and naming clearance.
 
-## What Bootstrap is not
+## Deferred decisions
 
-- Not a repository fleet manager, inventory dashboard, or continuous drift-monitoring service.
-- Not an external control plane, hosted state server, external queue, or central database for Pending Work. The writer queue is GitHub Actions concurrency; the state record is a GitHub Issue in the destination repository.
-- Not a transactional event ledger or strongly consistent task database; the recovery index is eventually consistent and explicitly records incomplete coverage.
-- Not a general-purpose repository lifecycle manager.
-- Not a mechanism for forcing every adopter to the same version or automatically rolling out changes.
-- Not a replacement for destination CI, branch protection, code review, or maintainer judgment.
-- Not a complete Internal Developer Platform or autonomous AI-agent runtime.
+Do not infer the following from the repository name or engineering scaffold:
+- Primary buyer, age group, learner segment, and first workflow.
+- Content categories, video/transcript rights, and source providers.
+- Pedagogical model, learning outcomes, and question/annotation semantics.
+- Supported languages and accessibility/accommodation requirements.
+- Video-Service integration contracts and media-processing responsibilities.
+- Privacy, consent, retention, and institutional governance.
+- Distribution, support, and final brand.
 
 ## Recommended GitHub About metadata
 
 ### Description
 
-Use this concise description in the repository About field:
+Proposed description:
 
-> GitHub-native repository standards and agent work recovery: one repo-local state Issue, one canonical workflow writer, no external state plane.
+> Video-based learning companion concept for contextual questions, timestamped explanations, annotations, and study prompts.
+
+This describes the proposed scope only; it must not imply that video processing or learning workflows are implemented.
 
 ### Website
 
-Do not set a separate Website URL until the project has a dedicated documentation site or maintained demo. The README and architecture documents already provide the canonical project entry points; linking the repository back to itself adds little value.
+Do not set a separate website until a dedicated, maintained product documentation site or demo exists.
 
 ### Topics
 
-Recommended initial topics, ordered by relevance:
+Suggested topics after product and naming validation:
+- `video-learning`
+- `education-technology`
+- `instructional-videos`
+- `learning-companion`
+- `contextual-learning`
+- `educator-tools`
+- `accessibility`
 
-- `github-template`
-- `repository-template`
-- `platform-engineering`
-- `developer-experience`
-- `repository-governance`
-- `engineering-standards`
-- `github-actions`
-- `automation`
-- `agent-skills`
-- `ai-agents`
-- `agent-coordination`
-- `agent-recovery`
-
-Keep the topic set focused. Revisit it when the public feature set changes; do not add unrelated popular topics merely to chase search traffic.
+Avoid tags implying validated learning gains or rights-cleared content.
 
 ## Public messaging
 
-### Short
+**Short:** A proposed companion for learning from instructional videos.
 
-Repository-native engineering standards and recoverable agent work—without an external control plane.
+**Medium:** VideoLearningCompanionMesh explores timestamp-grounded questions, explanations, annotations, and study prompts while preserving content rights, learner privacy, accessibility, and educator control.
 
-### Medium
-
-Create and adopt repositories, evolve shared engineering standards safely, and recover agent work from repository-owned state with one canonical writer, serialized refreshes, atomic claims, and fail-closed relationship checks.
-
-### Technical differentiator
-
-Unlike a file-copy template or external agent manager, Bootstrap preserves destination ownership. Its Pending Work index lives in one GitHub Issue, is rebuilt by one destination-owned workflow, and is read—not written—by agents. Serialized refreshes and atomic Git ref claims coordinate concurrent work; ambiguous or incomplete evidence fails closed. The snapshot is eventually consistent, not a transactional event log. The complete writer, refresh, claim, and recovery contract is documented in [Pending Work Recovery and Auto-merge Lifecycle](architecture/pending-work-recovery.md). Separately, versioned template updates use explicit ownership, immutable provenance, drift detection, preview/apply binding, and reviewed pull requests.
+**Technical differentiator to validate:** Linking generated learning support to authorized video timestamps may improve source traceability and educator review. This remains a hypothesis until validated content rights, explanation quality, and learning-outcome evidence exist.
 
 ## Evidence required for stronger claims
 
-Before claiming broad adoption, measurable productivity gains, production-grade compatibility across all agent hosts, or complete end-to-end Gateway operation, publish corresponding evidence. Tests establish deterministic behavior for covered cases; live adopter evidence requires authorized destination runs, reviewed pull requests, exact-head verification, and destination read-back.
+Do not claim learning gains, mastery validity, educational accuracy, content rights clearance, production media processing, institutional approval, or customer adoption without corresponding evidence. Content rights, timestamp citations, privacy, accessibility, human review, and reproducible learning-outcome evaluation are prerequisites.
