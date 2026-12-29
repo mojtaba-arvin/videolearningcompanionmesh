@@ -1,4 +1,30 @@
-# GitHub Repository Bootstrap
+# VideoLearningCompanionMesh
+
+**Status: candidate — product readiness is deferred.**
+
+VideoLearningCompanionMesh is a proposed video-based learning companion helping learners understand instructional content through contextual questions, explanations, annotations, progress tracking, and adaptive study prompts. Its initial age group, content categories, and learning outcomes require direct validation.
+
+This repository is a prepared engineering foundation only. It does not process instructional videos, generate explanations, annotate content, track learning progress, or assess mastery. No licensed content corpus, learner dataset, validated pedagogy, or production media integration is connected.
+
+## Product readiness boundary
+
+Product implementation remains deferred until the project has:
+- A named accountable owner and validated learner/instructor/buyer workflows.
+- A defined age group and safeguards appropriate to minors if they are in scope.
+- Verified rights to ingest, process, transcribe, summarize, quote, annotate, and retain each video and related transcript/metadata.
+- A clear media-processing boundary and versioned contracts with Video-Service; no duplicate transcoding/clip-extraction pipeline.
+- A defined pedagogical model, learning outcomes, annotation/question workflows, and educator controls.
+- Privacy/security for learner accounts, viewing history, questions, transcripts, voice, and assessment data, including retention/deletion, consent, and tenant isolation.
+- Accessibility requirements for captions, transcripts, keyboard navigation, and diverse learning needs.
+- Validated content-grounded explanation/question quality, citation to source timestamps, hallucination/error handling, and human review.
+- Reproducible learning-outcome evaluation and evidence of non-overlap with language-specific video learning, Learning & Assessment, and AI-evaluation capabilities.
+- An approved distribution/support/naming strategy.
+
+**Naming status:** VideoLearningCompanionMesh is provisional and not legally or commercially cleared.
+
+Do not claim learning gains, content ownership, or educational accuracy without evidence. No validated mastery assessment, learning improvement, or production content pipeline is implemented or verified.
+
+---
 
 [GitHub Repository Bootstrap — repository template for AI agent pending-work recovery](https://mojtaba-arvin.github.io/github-repository-bootstrap/)
 
